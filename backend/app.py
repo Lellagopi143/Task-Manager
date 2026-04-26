@@ -12,6 +12,10 @@ def add_task():
     data = request.json
     tasks.append(data)
     return jsonify({"message": "Task added"}), 201
+@app.route('/tasks/<int:index>', methods=['DELETE'])
+def delete_task(index):
+    tasks.pop(index)
+    return jsonify({"message": "Deleted"})
 
 if __name__ == '__main__':
     app.run(debug=True)
